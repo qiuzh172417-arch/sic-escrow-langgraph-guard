@@ -24,7 +24,7 @@ This integration fills that gap by pairing **Python LangGraph** with **fail-clos
    - Strips private-key and mainnet environment variables (`SIC_PRIVATE_KEY`, `PRIVATE_KEY`, `MNEMONIC`, `SIC_MAINNET`) and forces `SIC_MCP_ALLOW_WRITES=false` before spawning child processes.
 
 2. **Pre-Spend Guardrail Engine (`sic_guard/policy.py`)**
-   - **Mandatory `dry-run` by default:** never signs with a private key, never broadcasts transactions, spends 0 gas unless explicitly reconfigured in a dedicated non-mainnet local test setup.
+   - **Mandatory `dry-run` by default:** never loads a private key, never broadcasts transactions, and spends 0 gas — all write calls are intercepted in dry-run mode by default.
    - **Base Mainnet Circuit Breaker:** hard-blocks writes targeting Base mainnet (`chainId=8453`, `0x2105`, `base-mainnet`, or mainnet RPC hosts).
    - **USDC Budget Caps:** enforces both per-task and cumulative session USDC limits (bounded by SIC's 100 / 1,000 USDC ceilings).
    - **Human-in-the-Loop Approval Gate:** fail-closed default; requires explicit approval before any write plan executes (interactive CLI prompt or custom callback).
@@ -44,6 +44,8 @@ This integration fills that gap by pairing **Python LangGraph** with **fail-clos
 ## How to Reproduce in One Command
 
 ```bash
+git clone https://github.com/qiuzh172417-arch/sic-escrow-langgraph-guard.git
+cd sic-escrow-langgraph-guard
 uv venv --python 3.12 .venv
 uv pip install --python .venv/bin/python -e ".[dev]"   # Windows: .venv\Scripts\python.exe
 .venv/bin/python -m sic_guard                          # One-command pure-Python Mock E2E demo
