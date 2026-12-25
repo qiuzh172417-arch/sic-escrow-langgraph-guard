@@ -3,7 +3,7 @@
 **Target Issue:** `siccfo/sic-escrow#111` (Bounty P1)  
 **Framework:** **LangGraph (Python)** + official Python `mcp` Stdio SDK (`Python 3.12` via `uv`)  
 **Repository (MIT):** https://github.com/qiuzh172417-arch/sic-escrow-langgraph-guard *(early working prototype built, tested, and ready to run)*  
-**Base Mainnet Payout Address:** `<YOUR_BASE_MAINNET_ADDRESS>` *(replace with your own Base mainnet 0x address before posting)*
+**Base Mainnet Payout Address:** `0xb73e44e1632da06d2d21b3cbda30a2d9fe872cd7`
 
 ---
 
